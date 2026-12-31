@@ -47,6 +47,8 @@ variable {B E : Frame World} {P Q : World → Prop} {w : World}
 
 namespace Believes
 
+/-- Belief is closed under consequences: whoever believes `P` believes whatever `P` implies at every
+world. -/
 theorem mono (h : Believes B P w) (hPQ : ∀ v, P v → Q v) : Believes B Q w :=
   Frame.Box.mono h hPQ
 
@@ -54,6 +56,7 @@ theorem mono (h : Believes B P w) (hPQ : ∀ v, P v → Q v) : Believes B Q w :=
 theorem mp (h : Believes B (fun v => P v → Q v) w) (hP : Believes B P w) : Believes B Q w :=
   Frame.Box.mp h hP
 
+/-- A conjunction is believed if and only if both parts are. -/
 theorem and_iff : Believes B (fun v => P v ∧ Q v) w ↔ Believes B P w ∧ Believes B Q w :=
   Frame.box_and_iff
 
@@ -89,6 +92,8 @@ theorem Knows.believes (h : Knows E P w) (hBE : ∀ v, B.access w v → E.access
 def constantFrame (core : World → Prop) : Frame World :=
   ⟨fun _ v => core v⟩
 
+/-- If the set of doxastic alternatives is the same at every world and not empty, the laws of KD45
+hold. -/
 theorem kd45_constantFrame {core : World → Prop} (h : ∃ v, core v) :
     System.KD45.Satisfies (constantFrame core) :=
   ⟨fun _ => h, fun _ _ _ _ hu => hu, fun _ _ _ _ hu => hu⟩
