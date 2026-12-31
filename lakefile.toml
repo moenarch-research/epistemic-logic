@@ -1,5 +1,5 @@
 name = "EpistemicLogic"
-version = "0.1.0"
+version = "0.2.0"
 description = "Epistemic and doxastic logic, Fitch's paradox and justification logic"
 keywords = ["logic", "epistemic logic", "justification logic"]
 homepage = "https://moenarch-research.github.io/epistemic-logic/"
@@ -16,7 +16,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "ModalLogic"
 git = "https://github.com/moenarch-research/modal-logic"
-rev = "v0.1.0"
+rev = "v0.2.0"
 
 [[lean_lib]]
 name = "EpistemicLogic"

@@ -36,6 +36,8 @@ variable {E : Frame World} {P Q : World → Prop} {w : World}
 
 namespace Knows
 
+/-- Knowledge is closed under consequences: whoever knows `P` knows whatever `P` implies at every
+world. -/
 theorem mono (h : Knows E P w) (hPQ : ∀ v, P v → Q v) : Knows E Q w :=
   Frame.Box.mono h hPQ
 
@@ -43,6 +45,7 @@ theorem mono (h : Knows E P w) (hPQ : ∀ v, P v → Q v) : Knows E Q w :=
 theorem mp (h : Knows E (fun v => P v → Q v) w) (hP : Knows E P w) : Knows E Q w :=
   Frame.Box.mp h hP
 
+/-- A conjunction is known if and only if both parts are. -/
 theorem and_iff : Knows E (fun v => P v ∧ Q v) w ↔ Knows E P w ∧ Knows E Q w :=
   Frame.box_and_iff
 

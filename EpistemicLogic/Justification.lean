@@ -215,6 +215,8 @@ def generatedModel (frame : Frame World) (val : World → Atom → Prop)
     Model World Atom Var Const :=
   ⟨frame, val, fun w => Generated (base w)⟩
 
+/-- A generated model satisfies all closure conditions on evidence, if the base contains the
+constant specification. -/
 theorem isClosed_generatedModel (frame : Frame World) (val : World → Atom → Prop)
     {base : World → Term Var Const → Formula Atom Var Const → Prop}
     (h : ∀ w c A, cs c A → base w (.const c) A) :

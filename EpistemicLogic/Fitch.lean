@@ -90,6 +90,8 @@ end Model
 def relational (E R : Frame World) : Model World :=
   ⟨R, Knows E⟩
 
+/-- The operators of a relational model satisfy the laws that Fitch’s argument needs, if the
+relation for knowledge is reflexive. -/
 theorem laws_relational {E : Frame World} (hE : E.Reflexive) (R : Frame World) :
     (relational E R).Laws :=
   ⟨fun _ _ h => h.true hE, fun _ _ _ h => h.mono fun _ => And.left⟩
