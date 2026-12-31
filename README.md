@@ -4,6 +4,8 @@
 
 Epistemic and doxastic logic in Lean 4, on top of [modal-logic](https://github.com/moenarch-research/modal-logic).
 
+**[Tour with examples](https://moenarch-research.github.io/epistemic-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/epistemic-logic/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -29,6 +31,16 @@ Then `import EpistemicLogic`, or a single module. Version 0.1.0 is built with Le
 ## Scope
 
 Agents are idealised: knowledge and belief are closed under consequence. Justification logic is developed over an intuitionistic base, with soundness but without completeness. There is one agent; common knowledge and dynamic operators are missing.
+
+## Related work
+
+Other Lean 4 projects have the language of knowledge for several agents, which is missing here:
+
+* [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers): `PaperLib.Logic.Modal.EpistemicKripke` treats S5 models for several agents, with bisimulations and the invariance of epistemic formulas under them. One of its companions, [arXiv 2009.00321](https://github.com/google-deepmind/formal-papers-2020/tree/main/arxiv/2009.00321), proves Fitch’s paradox inside a proof system, constructively and classically.
+* [linglib](https://github.com/linglib-community/linglib): `Linglib.Logic.Epistemic.Basic` has Hintikka’s language of knowledge and belief for several agents.
+* [dynamic-epistemic-logic](https://github.com/moenarch-research/dynamic-epistemic-logic), from this organisation: several agents, common knowledge, announcements and other events.
+
+This library works with propositions as sets of worlds instead of formulas, except for justification logic. Its subject is what can be known or believed at all: Fitch’s paradox with restricted knowability, Moore’s paradox, and evidence terms.
 
 ## Checks
 
